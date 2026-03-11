@@ -44,3 +44,9 @@ This repository contains the python scripts and behavioral data proposed in
 - Number of participants: 100 (50 female)
 - Mean age: 34
 - Range of ages: 20-67
+
+## Dependencies
+numpy==1.26.4
+pandas==2.1.3
+matplotlib==3.8.2
+scipy==1.11.4
