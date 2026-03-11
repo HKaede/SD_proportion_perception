@@ -3,7 +3,7 @@ Analysis of White Dot Selection Tendency
 
 This script analyzes the overall tendency for selecting white dots across all trials
 for each participant, regardless of the white_ratio. A one-sample t-test is performed
-to test whether the mean proportion differs from chance level (0.5).
+to test whether the mean proportion differs from chance level (50%).
 """
 
 import os
@@ -23,7 +23,7 @@ def response_count(df, response):
         response: Target response key (e.g., 'right' or 'left')
     
     Returns:
-        float: Proportion of target response (0-1)
+        float: Proportion of target response (%)
     """
     choice_count = 0
     count = 0
@@ -34,7 +34,7 @@ def response_count(df, response):
         count += 1
     
     try:
-        return choice_count / count
+        return choice_count / count * 100
     except ZeroDivisionError:
         return 0
 
@@ -87,7 +87,7 @@ def calculate_white_preference(file_path):
 
 def perform_statistical_test(white_proportions):
     """
-    Perform one-sample t-test against chance level (0.5).
+    Perform one-sample t-test against chance level (50%).
     
     Args:
         white_proportions: Array of white dot selection proportions
@@ -98,8 +98,8 @@ def perform_statistical_test(white_proportions):
     print(f"SD: {np.std(white_proportions):.3f}")
     print(f"SEM: {np.std(white_proportions) / np.sqrt(len(white_proportions)):.3f}")
     
-    t_value, p_value = ttest_1samp(white_proportions, 0.5)
-    print(f"\nOne-sample t-test (test value = 0.5):")
+    t_value, p_value = ttest_1samp(white_proportions, 50)
+    print(f"\nOne-sample t-test (test value = 50%):")
     print(f"  df: {len(white_proportions) - 1}")
     print(f"  t-value: {t_value:.3f}")
     print(f"  p-value: {p_value:.4f}")
@@ -123,23 +123,25 @@ def plot_white_preference(white_proportions):
         yerr=np.std(white_proportions) / np.sqrt(len(white_proportions)),
         fmt='o',
         markersize=10,
-        markerfacecolor='red',
-        markeredgecolor='red',
-        ecolor='red',
+        markerfacecolor='#cb181d',
+        markeredgecolor='#cb181d',
+        ecolor='#cb181d',
         elinewidth=3,
         capsize=6
     )
     
     # Axis configuration
     plt.xticks([])
-    plt.tick_params(axis='both', labelsize=10)
-    plt.ylabel('Proportion of White Dots Selected (0-1)', fontsize=12)
+    plt.yticks([45, 50, 55])
+    plt.tick_params(axis='both', labelsize=18)
+    plt.xlabel(' ', fontsize=20) 
+    plt.ylabel('Proportion of White Dots Selected (%)', fontsize=20)
     plt.xlim(0, 1)
-    plt.ylim(0.4, 0.6)
-    
-    # Reference line at chance level (0.5)
-    plt.hlines(0.5, 0, 3, colors='gray', linestyles=':', linewidth=1)
-    
+    plt.ylim(45, 55)
+
+    # Reference line at chance level (50%)
+    plt.hlines(50, 0, 3, colors='gray', linestyles=':', linewidth=1)
+
     plt.tight_layout()
     plt.show()
     
@@ -157,7 +159,7 @@ def get_white_proportions():
         white_prop = calculate_white_preference(file_path)
         white_proportions.append(white_prop)
         
-    return np.array(white_proportions) # Returns a numpy array
+    return np.array(white_proportions) /100 # Returns a numpy array
 
 
 def main():

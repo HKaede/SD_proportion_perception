@@ -68,7 +68,7 @@ def objective_function(variables, x, y):
         y: Proportion of white choices
     
     Returns:
-        Root mean squared error
+        Root sum squared error
     """
     mu = variables[0]
     sigma = variables[1]
@@ -86,7 +86,7 @@ def fit_psychometric_curve(x, y):
         y: Proportion of white choices
     
     Returns:
-        tuple: (PSE, sigma) - Point of Subjective Equality and slope
+        tuple: (PSE, sigma) - Point of Subjective Equality and standard deviation of the psychometric function
     """
     # Try two different initial values to avoid local minima
     res1 = scipy.optimize.minimize(
@@ -290,7 +290,7 @@ def print_anova_results(result):
 
 def perform_posthoc_test(df_anova):
     """
-    Perform Tukey HSD post-hoc test.
+    Perform Tukey HSD post-hoc test on condition means.
     
     Args:
         df_anova: DataFrame prepared for ANOVA
@@ -307,7 +307,9 @@ def plot_pse_line(pse_by_condition):
     Args:
         pse_by_condition: Dictionary mapping condition to PSE arrays
     """
-    colors = ['orangered', 'tomato', 'darkorange', 'orange']
+    colors = ['#8e0d13', '#a50f15',
+    '#cb181d', '#ef3b2c']
+    
     
     # Convert to percentages and calculate statistics
     means = [np.mean(pse_by_condition[ratio]) * 100 for ratio in PREVIOUS_RATIOS]
@@ -335,14 +337,6 @@ def plot_pse_line(pse_by_condition):
             markersize=8
         )
     
-    # Connect points with line segments
-    ax.plot(
-        x_positions,
-        means,
-        color='gray',
-        linewidth=2.5,
-        zorder=1 
-    )
     
     # Add statistical comparison line
     x1, x2 = 1, 4
@@ -350,17 +344,18 @@ def plot_pse_line(pse_by_condition):
     h = 1
     ax.plot([x1, x1, x2, x2], [y_line, y_line+h, y_line+h, y_line], 
             lw=1.5, c='k')
-    ax.text((x1+x2)*.5, y_line+h, "**", ha='center', va='bottom', 
+    ax.text((x1+x2)*.5, y_line+0.8, "**", ha='center', va='bottom', 
             color='k', fontsize=20)
-    
+
     # Formatting
     ax.grid(True, linestyle='--', linewidth=0.5)
     ax.axhline(y=50, color='black', linestyle='--', linewidth=1)
     ax.set_xticks(x_positions)
-    ax.set_xticklabels(CONDITION_LABELS, fontsize=10)
-    ax.set_ylabel('PSE (%)', fontsize=12)
-    ax.set_xlabel('Condition', fontsize=12)
-    ax.tick_params(axis='both', labelsize=10)
+    ax.set_xticklabels(CONDITION_LABELS, fontsize=18)
+    ax.set_yticks([40, 45, 50, 55, 60])
+    ax.set_ylabel('PSE (%)', fontsize=20)
+    ax.set_xlabel('Condition', fontsize=20)
+    ax.tick_params(axis='both', labelsize=18, pad=10)
     ax.set_ylim(40, 60)
     
     plt.tight_layout()

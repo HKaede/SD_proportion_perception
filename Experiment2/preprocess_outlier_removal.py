@@ -70,7 +70,7 @@ def calculate_accuracy_skewed_trials(df, dot_res, diamond_res):
 
     Args:
         df: DataFrame with trial data
-        dot_res: Response key for circle choice
+        dot_res: Response key for dot choice
         diamond_res: Response key for diamond choice
     
     Returns:

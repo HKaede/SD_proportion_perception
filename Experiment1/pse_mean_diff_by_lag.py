@@ -67,7 +67,7 @@ def objective_function(variables, x, y):
         y: Proportion of white choices
     
     Returns:
-        Root mean squared error
+        Square root of the sum of squared errors.
     """
     mu = variables[0]
     sigma = variables[1]
@@ -251,7 +251,7 @@ def plot_temporal_decay(delta_pse_by_lag):
     Args:
         delta_pse_by_lag: Dictionary mapping lag to delta PSE arrays
     """
-    colors = ['orangered', 'tomato', 'darkorange']
+    colors = ['#a50f15','#cb181d', '#ef3b2c']
     
     # Prepare data
     x_positions = np.array([0.3, 0.7, 1.1])
@@ -274,12 +274,12 @@ def plot_temporal_decay(delta_pse_by_lag):
     ax.text(0.3, 0.5, "**", ha='center', va='bottom', color='k', fontsize=20)
     
     # Formatting
-    ax.set_ylabel('Average PSE Difference (%)', fontsize=12)
+    ax.set_ylabel('Average PSE Difference (%)', fontsize=20)
     ax.set_xticks(x_positions)
     ax.set_xticklabels(LAG_LABELS)
-    ax.tick_params(axis='both', labelsize=10)
+    ax.tick_params(axis='both', labelsize=18)
     ax.set_xlim(0, 1.4)
-    ax.set_ylim(-4, 8)
+    ax.set_ylim(-5, 7)
     
     plt.tight_layout()
     plt.show()

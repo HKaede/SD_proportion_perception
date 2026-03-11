@@ -2,8 +2,8 @@
 Response Repetition Analysis
 
 This script analyzes the tendency for participants to repeat their previous responses
-(right or left key press) regardless of stimulus assignment. Statistical tests and 
-visualization are performed to evaluate response repetition patterns.
+(right or left key press) following difficult discrimination trials (45%, 50%, 55% white ratio). 
+Statistical tests and  visualization are performed to evaluate response repetition patterns.
 """
 
 import os
@@ -16,16 +16,17 @@ from scipy.stats import ttest_1samp
 
 def get_next_rows(df, values):
     """
-    Get rows following the rows where 'key_resp.keys' matches given values.
+    Get rows occurring immediately after trials with difficult discrimination
+    (45%, 50%, 55% white ratio) where the participant made the specified response.
     
     Args:
         df: DataFrame to search
-        values: List of response values to match
+        values: List of response values to match ('right' or 'left')
     
     Returns:
-        DataFrame containing the next rows after matches
+        DataFrame containing the next rows after difficult trials with matching responses
     """
-    indices = df[df['key_resp.keys'].isin(values)].index + 1
+    indices = df[df['key_resp.keys'].isin(values) & df['white_ratio'].isin([0.45,0.5,0.55])].index + 1
     # Exclude indices that exceed the DataFrame range
     indices = indices[indices < len(df)]
     return df.loc[indices]
@@ -40,7 +41,7 @@ def response_count(df, response):
         response: Target response key (e.g., 'right' or 'left')
     
     Returns:
-        float: Proportion of repeating the previous response (0-1)
+        float: Proportion of repeating the previous response (%)
     """
     repeat_count = 0
     amount = 0
@@ -51,14 +52,16 @@ def response_count(df, response):
         amount += 1
     
     try:
-        return repeat_count / amount
+        return repeat_count / amount * 100
     except ZeroDivisionError:
         return 0
 
 
 def analyze_repetition_rate(file_path):
     """
-    Analyze response repetition rates for a single participant.
+    Analyze response repetition rates following difficult discrimination trials.
+    
+    Difficult discriminations: 45%, 50%, 55% white ratio
     
     Args:
         file_path: Path to participant's CSV file
@@ -86,7 +89,7 @@ def analyze_repetition_rate(file_path):
 
 def perform_statistical_tests(right_repeats, left_repeats):
     """
-    Perform one-sample t-tests against chance level (0.5).
+    Perform one-sample t-tests against chance level (50%).
     
     Args:
         right_repeats: Array of right response repetition rates
@@ -95,14 +98,14 @@ def perform_statistical_tests(right_repeats, left_repeats):
     print("\n=== Statistical Analysis ===")
     
     print("\nRight Response Repetition:")
-    t_value, p_value = ttest_1samp(right_repeats, 0.5)
+    t_value, p_value = ttest_1samp(right_repeats, 50)
     print(f"  Mean: {np.mean(right_repeats):.3f} ± {np.std(right_repeats):.3f}")
     print(f"  df: {len(right_repeats) - 1}")
     print(f"  t-value: {t_value:.3f}")
     print(f"  p-value: {p_value:.4f}")
     
     print("\nLeft Response Repetition:")
-    t_value, p_value = ttest_1samp(left_repeats, 0.5)
+    t_value, p_value = ttest_1samp(left_repeats, 50)
     print(f"  Mean: {np.mean(left_repeats):.3f} ± {np.std(left_repeats):.3f}")
     print(f"  df: {len(left_repeats) - 1}")
     print(f"  t-value: {t_value:.3f}")
@@ -129,9 +132,9 @@ def plot_repetition_patterns(right_repeats, left_repeats):
         yerr=np.std(right_repeats) / np.sqrt(len(right_repeats)),
         fmt='o',
         markersize=10,
-        markerfacecolor='orangered',
-        markeredgecolor='orangered',
-        ecolor='orangered',
+        markerfacecolor='#a50f15',
+        markeredgecolor='#a50f15',
+        ecolor='#a50f15',
         elinewidth=3,
         capsize=6
     )
@@ -142,23 +145,24 @@ def plot_repetition_patterns(right_repeats, left_repeats):
         yerr=np.std(left_repeats) / np.sqrt(len(left_repeats)),
         fmt='o',
         markersize=10,
-        markerfacecolor='orange',
-        markeredgecolor='orange',
-        ecolor='orange',
+        markerfacecolor='#ef3b2c',
+        markeredgecolor='#ef3b2c',
+        ecolor='#ef3b2c',
         elinewidth=3,
         capsize=6
     )
     
     # Axis configuration
-    plt.xticks([1, 2], ['Right', 'Left'], fontsize=10)
-    plt.tick_params(axis='both', labelsize=10)
-    plt.ylabel('Proportion of Repeated Responses (0-1)', fontsize=12)
-    plt.xlabel('Previous Response', fontsize=12)
-    plt.ylim(0.4, 0.6)
+    plt.xticks([1, 2], ['Right', 'Left'], fontsize=18)
+    plt.yticks([45, 50, 55])
+    plt.tick_params(axis='both', labelsize=18)
+    plt.ylabel('Proportion of Repeated Responses (%)', fontsize=20)
+    plt.xlabel('Previous Response', fontsize=20)
+    plt.ylim(45, 55)
     plt.xlim(0, 3)
     
-    # Reference line at chance level (0.5)
-    plt.hlines(0.5, 0, 3, colors='gray', linestyles=':', linewidth=1)
+    # Reference line at chance level (50%)
+    plt.hlines(50, 0, 3, colors='gray', linestyles=':', linewidth=1)
     
     plt.tight_layout()
     plt.show()

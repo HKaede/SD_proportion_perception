@@ -68,7 +68,7 @@ def objective_function(variables, x, y):
         y: Proportion of dot choices
     
     Returns:
-        Root mean squared error
+        Root sum squared error
     """
     mu = variables[0]
     sigma = variables[1]
@@ -216,7 +216,7 @@ def get_mean_dot_selection_proportion():
 
 def perform_statistical_tests(pse_by_condition):
     """
-    Perform one-sample t-tests against the mean proportion of “more dot dots” responses (no bias).
+    Perform one-sample t-tests against the mean proportion of “more dots” responses (no bias).
     
     Args:
         pse_by_condition: Dictionary mapping condition to PSE arrays
@@ -307,7 +307,7 @@ def plot_pse_line(pse_by_condition):
     Args:
         pse_by_condition: Dictionary mapping condition to PSE arrays
     """
-    colors = ['green', 'yellowgreen', 'deepskyblue', 'royalblue']
+    colors = ['#005a32', '#006d2c','#238b45', '#41ae76']
     
     # Convert to percentages and calculate statistics
     means = [np.mean(pse_by_condition[ratio]) * 100 for ratio in PREVIOUS_RATIOS]
@@ -335,42 +335,35 @@ def plot_pse_line(pse_by_condition):
             markersize=8
         )
     
-    # Connect points with line segments
-    ax.plot(
-        x_positions,
-        means,
-        color='gray',
-        linewidth=2.5,
-        zorder=1 
-    )
     
     # Add statistical comparison line    
     x1, x2 = 1, 4
     y, h = 57.5, 1
     ax.plot([x1, x1, x2, x2], [y, y+h, y+h, y], lw=1.5, c='k')
-    ax.text((x1+x2)*.5, y+h, "**", ha='center', va='bottom', 
+    ax.text((x1+x2)*.5, y+0.8, "**", ha='center', va='bottom', 
             color='k', fontsize=20)
 
     x1, x2 = 1, 3
     y, h = 53.5, 1
     ax.plot([x1, x1, x2, x2], [y, y+h, y+h, y], lw=1.5, c='k')
-    ax.text((x1+x2)*.5, y+h, "*", ha='center', va='bottom',
+    ax.text((x1+x2)*.5, y+0.8, "*", ha='center', va='bottom',
             color='k', fontsize=20)
 
     x1, x2 = 2, 4
     y, h = 56, 1
     ax.plot([x1, x1, x2, x2], [y, y+h, y+h, y], lw=1.5, c='k')
-    ax.text((x1+x2)*.5, y+h, "*", ha='center', va='bottom',
+    ax.text((x1+x2)*.5, y+0.8, "*", ha='center', va='bottom',
             color='k', fontsize=20)
+    
     
     # Formatting
     ax.grid(True, linestyle='--', linewidth=0.5)
     ax.axhline(y=50, color='black', linestyle='--', linewidth=1)
     ax.set_xticks(x_positions)
-    ax.set_xticklabels(CONDITION_LABELS, fontsize=10)
-    ax.set_ylabel('PSE (%)', fontsize=12)
-    ax.set_xlabel('Condition', fontsize=12)
-    ax.tick_params(axis='both', labelsize=10)
+    ax.set_xticklabels(CONDITION_LABELS, fontsize=18)
+    ax.set_ylabel('PSE (%)', fontsize=20)
+    ax.set_xlabel('Condition', fontsize=20)
+    ax.tick_params(axis='both', labelsize=18, pad=10)
     ax.set_ylim(40, 60)
     
     plt.tight_layout()

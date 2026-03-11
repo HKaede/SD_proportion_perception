@@ -2,7 +2,7 @@
 Accuracy Analysis by White Dot Ratio
 
 This script analyzes participants’ accuracy across 
-different white dot ratios (10%, 40%, 45%, 50%, 55%, 60%, 90%) and 
+different white dot ratios (10%, 40%, 45%, 55%, 60%, 90%) and 
 visualizes how accuracy varies as a function of stimulus strength.
 """
 
@@ -83,7 +83,7 @@ def calculate_accuracy_by_ratio(df, white_res, black_res, ratio):
             
             amount += 1
     
-    return correct / amount if amount > 0 else 0
+    return correct / amount * 100 if amount > 0 else 0
 
 
 def analyze_all_participants(participants):
@@ -138,18 +138,18 @@ def plot_mean_accuracy(accuracy_by_ratio):
         x, y, yerr=yerr,
         fmt='-',
         capsize=5,
-        color='red',
-        ecolor='red',
+        color='#cb181d',
+        ecolor='#cb181d',
         elinewidth=2,
         marker='o',
         markersize=8
     )
     
-    plt.xlabel('Proportion of White Dots (%)', fontsize=12)
-    plt.ylabel('Accuracy (0-1)', fontsize=12)
-    plt.tick_params(axis='both', labelsize=10)
+    plt.xlabel('Proportion of White Dots (%)', fontsize=20)
+    plt.ylabel('Accuracy (%)', fontsize=20)
+    plt.tick_params(axis='both', labelsize=18)
     plt.grid(True, linestyle='--', alpha=0.6)
-    plt.ylim(0.5, 1.0)
+    plt.ylim(50, 100)
     plt.tight_layout()
     plt.show()
 

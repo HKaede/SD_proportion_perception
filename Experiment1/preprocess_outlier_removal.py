@@ -66,7 +66,7 @@ def load_and_prepare_data(file_path):
 
 def calculate_accuracy_skewed_trials(df, white_res, black_res):
     """
-    Calculate accuracy for skewed rate trials (0.1 and 0.9).
+    Calculate accuracy for trials with extreme white ratios (0.1 and 0.9).
 
     Args:
         df: DataFrame with trial data

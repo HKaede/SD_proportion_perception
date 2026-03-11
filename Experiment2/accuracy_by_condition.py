@@ -40,7 +40,7 @@ def calculate_accuracy(df, dot_res, diamond_res):
     """
     Calculate accuracy for a set of trials.
     
-    Accuracy is defined as choosing the majority color:
+    Accuracy is defined as choosing the majority symbol:
     - For ratio < 0.5: choosing diamond is correct
     - For ratio > 0.5: choosing dot is correct
     - For ratio = 0.5: trial is skipped (ambiguous)
@@ -72,7 +72,7 @@ def calculate_accuracy(df, dot_res, diamond_res):
         
         amount += 1
     
-    return correct / amount if amount > 0 else 0
+    return correct / amount * 100 if amount > 0 else 0
 
 
 def load_and_identify_response_keys(file_path):
@@ -196,7 +196,8 @@ def plot_sequential_effects(accuracy_by_condition):
     Args:
         accuracy_by_condition: Dictionary mapping condition to accuracy arrays
     """
-    colors = ['green', 'yellowgreen', 'deepskyblue', 'royalblue']
+    # colors = ['#00441b', '#005a32', '#006d2c','#238b45', '#41ae76', '#66c2a4', '#7fcdbb']
+    colors = ['#005a32', '#006d2c','#238b45', '#41ae76']
     
     # Set font to Helvetica
     plt.rcParams['font.family'] = 'Helvetica'
@@ -221,12 +222,12 @@ def plot_sequential_effects(accuracy_by_condition):
         )
     
     # Axis configuration
-    plt.xticks(range(1, len(CONDITION_LABELS) + 1), CONDITION_LABELS, fontsize=10)
-    plt.yticks(fontsize=10)
-    plt.ylabel('Accuracy (0-1)', fontsize=12)
-    plt.xlabel('Previous Trial Condition', fontsize=12)
-    plt.tick_params(axis='both', labelsize=10)
-    plt.ylim(0.6, 0.9)
+    plt.xticks(range(1, len(CONDITION_LABELS) + 1), CONDITION_LABELS, fontsize=18)
+    plt.yticks(fontsize=18)
+    plt.ylabel('Accuracy (%)', fontsize=20)
+    plt.xlabel('Previous Trial Condition', fontsize=20)
+    plt.tick_params(axis='both', labelsize=18, pad=10)
+    plt.ylim(70, 90)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.tight_layout()
     plt.show()

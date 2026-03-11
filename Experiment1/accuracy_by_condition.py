@@ -3,7 +3,7 @@ Accuracy Analysis by Previous Trial Condition
 
 This script analyzes how the previous trial's stimulus (white ratio) affects
 accuracy on the current trial. A repeated measures ANOVA is performed to test
-whether accuracy differs based on the previous trial's stimulus strength.
+whether accuracy differs depending on the white ratio of the previous trial.
 """
 
 import os
@@ -72,7 +72,7 @@ def calculate_accuracy(df, white_res, black_res):
         
         amount += 1
     
-    return correct / amount if amount > 0 else 0
+    return correct / amount * 100 if amount > 0 else 0
 
 
 def load_and_identify_response_keys(file_path):
@@ -196,7 +196,8 @@ def plot_sequential_effects(accuracy_by_condition):
     Args:
         accuracy_by_condition: Dictionary mapping condition to accuracy arrays
     """
-    colors = ['orangered', 'tomato', 'darkorange', 'orange']
+    # colors = [ '#67000d', '#8e0d13', '#a50f15','#cb181d', '#ef3b2c', '#fb6a4a', '#fc9272']
+    colors = [ '#8e0d13', '#a50f15','#cb181d', '#ef3b2c']
     
     # Set font to Helvetica
     plt.rcParams['font.family'] = 'Helvetica'
@@ -221,12 +222,12 @@ def plot_sequential_effects(accuracy_by_condition):
         )
     
     # Axis configuration
-    plt.xticks(range(1, len(CONDITION_LABELS) + 1), CONDITION_LABELS, fontsize=10)
-    plt.yticks(fontsize=10)
-    plt.ylabel('Accuracy (0-1)', fontsize=12)
-    plt.xlabel('Previous Trial Condition', fontsize=12)
-    plt.tick_params(axis='both', labelsize=10)
-    plt.ylim(0.6, 0.9)
+    plt.xticks(range(1, len(CONDITION_LABELS) + 1), CONDITION_LABELS, fontsize=18)
+    plt.yticks([70, 75, 80, 85, 90], fontsize=18)
+    plt.ylabel('Accuracy (%)', fontsize=20)
+    plt.xlabel('Previous Trial Condition', fontsize=20)
+    plt.tick_params(axis='both', labelsize=18, pad=10)
+    plt.ylim(70, 90)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.tight_layout()
     plt.show()
